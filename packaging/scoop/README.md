@@ -1,0 +1,1 @@
+Replace <OWNER>, <REPO> and <SHA256> with the publisher, repository and verified archive digest. Publish as pick.json after local validation. Disable startup and unregister thumbnails before upgrades.

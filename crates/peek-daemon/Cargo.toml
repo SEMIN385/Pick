@@ -1,0 +1,15 @@
+[package]
+name="peek-daemon"
+version="3.1.0"
+edition="2021"
+[dependencies]
+peek-proto.workspace=true
+serde_json.workspace=true
+tokio={version="1",features=["rt","net","io-util","sync","time","macros"]}
+windows={workspace=true,features=["Win32_System_Memory","Win32_UI_Shell_Common","Win32_UI_Accessibility","Win32_System_Com","Win32_System_Variant","Win32_System_Ole","Win32_UI_Input_KeyboardAndMouse","Win32_System_LibraryLoader","Win32_System_Pipes","Win32_System_IO","Win32_Storage_FileSystem"]}
+
+
+
+
+[build-dependencies]
+tauri-winres="=0.3.7"

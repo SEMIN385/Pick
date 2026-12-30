@@ -1,0 +1,29 @@
+name: Windows CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+      - run: ./scripts/fetch-runtime.ps1
+      - run: pnpm --dir apps/peek-viewer run build
+      - run: ./scripts/check.ps1

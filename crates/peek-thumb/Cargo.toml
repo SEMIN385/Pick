@@ -1,0 +1,12 @@
+[package]
+name="peek-thumb"
+edition="2021"
+version="3.1.0"
+[lib]
+crate-type=["cdylib"]
+[dependencies]
+windows-core="0.61"
+windows={workspace=true,features=["Win32_System_LibraryLoader","Win32_System_Com","Win32_UI_Shell_PropertiesSystem"]}
+[[test]]
+name="com"
+path="../../tests/com.rs"

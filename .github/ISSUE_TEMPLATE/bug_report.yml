@@ -1,0 +1,30 @@
+name: Bug report
+description: Bug report using public-safe details
+body:
+  - type: markdown
+    attributes:
+      value: Remove private paths and use synthetic examples only.
+  - type: textarea
+    id: field0
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: Pick version
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: File format
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: Reproduction steps and expected behavior
+    validations:
+      required: true

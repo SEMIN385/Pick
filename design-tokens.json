@@ -1,0 +1,6 @@
+{
+ "mist":{"bg":"#edeef0","surface":"#ffffff","sub":"#f2f3f5","ink":"#202126","soft":"#63666e","line":"#d8dade","active":"#dceafc","accent":"#145abb"},
+ "graphite":{"bg":"#191a1c","surface":"#292a2e","sub":"#35363b","ink":"#f6f6f7","soft":"#b1b3bb","line":"#46474c","active":"#293f5c","accent":"#97c6ff"},
+ "metrics":{"header":40,"border":1,"radius":8,"small":11,"body":13,"title":14,"gap":6,"inset":12},
+ "font":"Microsoft YaHei UI","opaque":true,"allowBlur":false
+}

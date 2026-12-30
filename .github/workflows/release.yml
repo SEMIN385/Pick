@@ -1,0 +1,61 @@
+name: Portable release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  PICK_TAG: ${{ inputs.tag || github.ref_name }}
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+      - run: ./scripts/fetch-runtime.ps1
+      - run: pnpm --dir apps/peek-viewer run build
+      - run: ./scripts/check.ps1
+      - run: ./scripts/build-release.ps1
+      - run: ./scripts/package.ps1 -Tag $env:PICK_TAG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable
+          if-no-files-found: error
+          path: |
+            dist/Pick-*.zip
+            dist/SHA256SUMS.txt
+  publish:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:PICK_TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid version' }
+          gh release create $env:PICK_TAG "Pick-$env:PICK_TAG-windows-x64.zip" SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes
