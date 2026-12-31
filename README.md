@@ -27,6 +27,17 @@
 
 _The banner and animations are illustrations. Measured timings follow._
 
+## v3.1.0 resource usage
+
+Memory in MiB, shown as median / sampled peak. Select a workload for its raw samples.
+
+| Workload | Time | Samples | Working set | Private bytes | Mean CPU |
+|---|---:|---:|---:|---:|---:|
+| [Tray idle](https://github.com/SEMIN385/Pick/blob/main/docs/usage-idle.csv) | 30.0 s | 262 | 1.19 / 1.25 | 10.51 / 10.51 | 0.00% |
+| [Continuous preview](https://github.com/SEMIN385/Pick/blob/main/docs/usage-active.csv) | 15.0 s | 121 | 111.06 / 246.50 | 111.66 / 317.99 | 2.99% |
+
+Idle covers the live tray daemon alone. Its CPU counter did not advance during sampling. Continuous preview sums the isolated daemon and headless viewer cycling through the eight files below, including the 26 MP PNG. CPU is normalized across 32 logical processors. Working sets include shared pages and private bytes can include nonresident memory. Do not add the two columns.
+
 ## v3.1.0 benchmark · 260 requests
 
 Windows 11 Pro · Intel Core i9-13900KF · local Release build. Timed from pipe write to receipt of the rendered payload digest, including IPC and hashing. This headless peek-viewer test excludes Fast2D display, keyboard input and GPU presentation.
