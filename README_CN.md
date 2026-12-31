@@ -1,21 +1,62 @@
-[![English](https://img.shields.io/badge/English-111111)](README.md) | [![简体中文](https://img.shields.io/badge/简体中文-145abb)](README_CN.md) [![MIT](https://img.shields.io/badge/license-MIT-333)](LICENSE) ![Windows](https://img.shields.io/badge/Windows-x64-145abb) ![Release](https://img.shields.io/badge/release-v3.1.0-333)
+<p align="right"><a href="README.md">English</a>　·　<a href="README_CN.md">简体中文</a></p>
 
-<img src="docs/media/Pick.png" width="76" alt="Pick">
+<img width="100%" src="docs/media/hero.png" alt="Pick — Windows file preview · A/B">
 
-# Pick
-选中文件，按下 **空格**。留在当前目录，检查像素、翻页或旋转模型。
+<h2 align="center">选中文件，按空格。再按一次，回到文件夹。</h2>
 
-![Pick](docs/media/hero.png)
+<p align="center">直接在 Windows 资源管理器中比对设计稿、翻阅 PDF、检查 3D 模型。无需安装 rustyfiles 或 QuickLook。</p>
 
-*主图和动图均为合成示意，非实机录屏，演示节奏不代表加载速度。*
+<p align="center">
+<a href="https://github.com/SEMIN385/Pick/releases/download/v3.1.0/Pick-v3.1.0-windows-x64.zip"><img height="36" src="https://img.shields.io/badge/下载便携版-Windows_x64-145abb?style=for-the-badge" alt="下载 Windows 便携版"></a>
+</p>
 
-## 开始使用
+<p align="center"><a href="https://github.com/SEMIN385/Pick/releases/tag/v3.1.0">v3.1.0</a>　·　14.88 MiB　·　<a href="https://github.com/SEMIN385/Pick/releases/download/v3.1.0/SHA256SUMS.txt">SHA-256</a>　·　<a href="LICENSE">MIT</a>　·　<a href="https://github.com/SEMIN385/Pick/actions/workflows/ci.yml">Windows CI</a></p>
 
-Windows 11 x64 需 WebView2。把整个便携包解压至可写本地目录，启动 **Pick.exe**。在资源管理器单选文件，按空格。点击预览后可用视口快捷键。右键托盘可切换 Mist / Graphite、中英文，打开设置、立即回收或退出。
+## 第一次使用
+
+1. 在装有 WebView2 的 Windows 11 x64 上，将 ZIP 完整解压到可写目录。
+2. 运行 **Pick.exe**。看到托盘里的 P 图标后，在资源管理器单选一个本地文件。
+3. 按 <kbd>空格</kbd> 预览。点击预览区后，可用方向键切图或翻页。
+
+## 从选片到交稿
+
+| Fast2D | A/B | HTML |
+|---|---|---|
+| ![2D](docs/media/demo-fast2d.gif) | ![A/B](docs/media/demo-ab-compare.gif) | ![HTML](docs/media/demo-3d-html.gif) |
+| 按 **G** 打开网格，按 **Enter** 查看选中项。 | 按 **C** 锁定 A，切到 B，拖动分隔线看差异。 | 切换桌面与手机画幅，按 **V** 看源码。 |
+
+_主图与动图为功能示意，实际计时见下表。_
+
+## v3.1.0 实测 · 260 次请求
+
+Windows 11 专业版 · Intel Core i9-13900KF · 本地 Release 构建。计时从写入管道到收到渲染结果摘要，包含进程通信和哈希计算。无窗口模式使用 peek-viewer，未测 Fast2D 上屏、键盘响应或 GPU 绘制。
+
+| 场景 | 文件大小 | n | 中位数 | P95 | 最大值 |
+|:---|---:|---:|---:|---:|---:|
+| 首次 JPEG | 2,765 B | 20 | 47.81 ms | 50.98 ms | 802.61 ms |
+| photo.jpg | 2,765 B | 30 | 1.44 ms | 1.66 ms | 2.52 ms |
+| rgb.psd | 2,864 B | 30 | 0.95 ms | 1.10 ms | 1.32 ms |
+| vector.pdf | 567 B | 30 | 1.66 ms | 3.04 ms | 3.21 ms |
+| photo.webp | 1,126 B | 30 | 1.33 ms | 1.62 ms | 2.12 ms |
+| sample.nef | 2,803 B | 30 | 1.27 ms | 1.52 ms | 1.53 ms |
+| sky.hdr | 1,328 B | 30 | 1.03 ms | 1.14 ms | 1.17 ms |
+| light.exr | 111,679 B | 30 | 1.25 ms | 1.49 ms | 1.50 ms |
+| PNG · 6200 × 4200 | 352,971 B | 30 | 269.57 ms | 273.70 ms | 279.46 ms |
+
+首次 JPEG 每次启动独立守护进程，在管道连接后发出首个请求。第一轮为 802.61 ms，已计入统计。其余各行在同一实例预热一轮后依次轮换 8 个文件，共 30 轮。小型合成样本无法代表大型分层工程。
+
+[原始数据](https://github.com/SEMIN385/Pick/blob/main/docs/benchmark-3.1.0.csv) · [复测方法](https://github.com/SEMIN385/Pick/blob/main/docs/benchmark.md) · [测试文件](https://github.com/SEMIN385/Pick/tree/v3.1.0/tests/data)
+
+<details>
+<summary><b>托盘设置与 rustyfiles 集成</b></summary>
+
+右键托盘图标可切换中英文和 Mist / Graphite 主题，也可以立即回收视口或退出。
 
 rustyfiles 选择 QuickLook 模式，路径指向 QuickLook.exe，关闭 DirectLook。若管道已被其他服务占用，请手动退出冲突程序。虚拟目录可能无法识别。
 
 设置中选择可信本地 EXE，自定义名称、排序或恢复探测，保存后立即生效。自启和缩略图默认关闭，移动目录前先关闭这两项。升级请保留 cache 和 send_to.json。
+
+</details>
 
 ## 审稿快捷键
 
@@ -34,10 +75,6 @@ rustyfiles 选择 QuickLook 模式，路径指向 QuickLook.exe，关闭 DirectL
 | Wheel · Ctrl+Wheel | 缩放或滚动长图，强制缩放 |
 | Drag · Double-click | 平移、适应与原大切换或重置 EV |
 | 3D | 拖动旋转，右键平移，滚轮缩放 |
-
-| Fast2D | A/B | HTML |
-|---|---|---|
-| ![2D](docs/media/demo-fast2d.gif) | ![A/B](docs/media/demo-ab-compare.gif) | ![HTML](docs/media/demo-3d-html.gif) |
 
 ## 格式矩阵
 
@@ -66,17 +103,6 @@ flowchart LR
  W -->|30 s total| X
  W -->|Resume| V
 ~~~
-
-### 历史实测 · v3.0.1，本版未复测
-
-| 场景 | 结果 |
-|---|---|
-| 守护进程待机 | 0.29 MiB / 0% CPU |
-| Fast2D 冷开 | 29.5 ms |
-| 邻居预读 | 2.3 ms |
-| PDF | 4.8 ms |
-| GLB 温热切换 | 18.8 ms |
-| WebView2 | 30 秒后进程归零 |
 
 ## 从源码构建
 

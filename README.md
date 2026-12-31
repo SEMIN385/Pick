@@ -1,21 +1,62 @@
-[![English](https://img.shields.io/badge/English-111111)](README.md) | [![简体中文](https://img.shields.io/badge/简体中文-145abb)](README_CN.md) [![MIT](https://img.shields.io/badge/license-MIT-333)](LICENSE) ![Windows](https://img.shields.io/badge/Windows-x64-145abb) ![Release](https://img.shields.io/badge/release-v3.1.0-333)
+<p align="right"><a href="README.md">English</a>　·　<a href="README_CN.md">简体中文</a></p>
 
-<img src="docs/media/Pick.png" width="76" alt="Pick">
+<img width="100%" src="docs/media/hero.png" alt="Pick — Windows file preview · A/B">
 
-# Pick
-Select a file. Press **Space**. Review pixels, pages and models without leaving your folder.
+<h2 align="center">Select a file. Press Space to preview. Press again to close.</h2>
 
-![Pick](docs/media/hero.png)
+<p align="center">Compare designs, turn PDF pages and inspect 3D models from Windows Explorer. No rustyfiles or QuickLook required.</p>
 
-*Illustrations with synthetic artwork. The GIFs demonstrate the controls and do not measure latency.*
+<p align="center">
+<a href="https://github.com/SEMIN385/Pick/releases/download/v3.1.0/Pick-v3.1.0-windows-x64.zip"><img height="36" src="https://img.shields.io/badge/Download_ZIP-Windows_x64-145abb?style=for-the-badge" alt="Download for Windows x64"></a>
+</p>
 
-## Start in Explorer
+<p align="center"><a href="https://github.com/SEMIN385/Pick/releases/tag/v3.1.0">v3.1.0</a>　·　14.88 MiB　·　<a href="https://github.com/SEMIN385/Pick/releases/download/v3.1.0/SHA256SUMS.txt">SHA-256</a>　·　<a href="LICENSE">MIT</a>　·　<a href="https://github.com/SEMIN385/Pick/actions/workflows/ci.yml">Windows CI</a></p>
 
-On Windows 11 x64 with WebView2, extract the full portable ZIP into a writable local folder. Run **Pick.exe**. Select one local file in Explorer and press Space. Click the preview for keyboard controls. Right-click the tray icon for Mist / Graphite, English / 简体中文, settings, immediate release or exit.
+## First preview
+
+1. On Windows 11 x64 with WebView2, extract the entire ZIP to a writable local folder.
+2. Run **Pick.exe**. When the P icon appears in the tray, select one local file in Explorer.
+3. Press <kbd>Space</kbd>. Click the preview to use the arrow keys for nearby files or pages.
+
+## From first look to final review
+
+| Fast2D | A/B | HTML |
+|---|---|---|
+| ![2D](docs/media/demo-fast2d.gif) | ![A/B](docs/media/demo-ab-compare.gif) | ![HTML](docs/media/demo-3d-html.gif) |
+| Press **G** for the grid, then **Enter** to inspect a file. | Press **C** to pin A. Switch to B and drag the divider. | Switch between desktop and phone sizes. Press **V** for source. |
+
+_The banner and animations are illustrations. Measured timings follow._
+
+## v3.1.0 benchmark · 260 requests
+
+Windows 11 Pro · Intel Core i9-13900KF · local Release build. Timed from pipe write to receipt of the rendered payload digest, including IPC and hashing. This headless peek-viewer test excludes Fast2D display, keyboard input and GPU presentation.
+
+| Request | Input | n | Median | P95 | Max |
+|:---|---:|---:|---:|---:|---:|
+| First JPEG | 2,765 B | 20 | 47.81 ms | 50.98 ms | 802.61 ms |
+| photo.jpg | 2,765 B | 30 | 1.44 ms | 1.66 ms | 2.52 ms |
+| rgb.psd | 2,864 B | 30 | 0.95 ms | 1.10 ms | 1.32 ms |
+| vector.pdf | 567 B | 30 | 1.66 ms | 3.04 ms | 3.21 ms |
+| photo.webp | 1,126 B | 30 | 1.33 ms | 1.62 ms | 2.12 ms |
+| sample.nef | 2,803 B | 30 | 1.27 ms | 1.52 ms | 1.53 ms |
+| sky.hdr | 1,328 B | 30 | 1.03 ms | 1.14 ms | 1.17 ms |
+| light.exr | 111,679 B | 30 | 1.25 ms | 1.49 ms | 1.50 ms |
+| PNG · 6200 × 4200 | 352,971 B | 30 | 269.57 ms | 273.70 ms | 279.46 ms |
+
+Each first JPEG used a fresh daemon with the pipe already connected. The first trial took 802.61 ms and is included. Remaining rows use one instance, one warm-up pass and 30 passes rotating through eight fixtures. Small synthetic samples do not predict performance on large layered projects.
+
+[Raw CSV](https://github.com/SEMIN385/Pick/blob/main/docs/benchmark-3.1.0.csv) · [Method](https://github.com/SEMIN385/Pick/blob/main/docs/benchmark.md) · [Fixtures](https://github.com/SEMIN385/Pick/tree/v3.1.0/tests/data)
+
+<details>
+<summary><b>Tray settings and rustyfiles integration</b></summary>
+
+Right-click the tray icon to switch languages or themes, release viewers or exit.
 
 In rustyfiles select QuickLook mode, point the executable at QuickLook.exe and disable DirectLook. Only one server can own the QuickLook pipe. Exit a conflicting server yourself. Virtual folders may not resolve.
 
 In Settings choose a trusted local EXE, edit its label and reorder the list. Save to apply. Startup and thumbnails default off. Disable both before moving the app. Keep cache and send_to.json when upgrading.
+
+</details>
 
 ## Review controls
 
@@ -34,10 +75,6 @@ In Settings choose a trusted local EXE, edit its label and reorder the list. Sav
 | Wheel · Ctrl+Wheel | Zoom or scroll tall images, force zoom |
 | Drag · Double-click | Pan, switch fit / actual or reset EV |
 | 3D | Drag to orbit, right-drag to pan, wheel to zoom |
-
-| Fast2D | A/B | HTML |
-|---|---|---|
-| ![2D](docs/media/demo-fast2d.gif) | ![A/B](docs/media/demo-ab-compare.gif) | ![HTML](docs/media/demo-3d-html.gif) |
 
 ## Formats
 
@@ -66,17 +103,6 @@ flowchart LR
  W -->|30 s total| X
  W -->|Resume| V
 ~~~
-
-### Historical measurements · v3.0.1, not measured on this build
-
-| Scenario | Result |
-|---|---|
-| Daemon idle | 0.29 MiB / 0% CPU |
-| Fast2D cold | 29.5 ms |
-| Prefetched neighbor | 2.3 ms |
-| PDF | 4.8 ms |
-| GLB warm | 18.8 ms |
-| WebView2 | 0 processes after 30 s |
 
 ## Build
 
